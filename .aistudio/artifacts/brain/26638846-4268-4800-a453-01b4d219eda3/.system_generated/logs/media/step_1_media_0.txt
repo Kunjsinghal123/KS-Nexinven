@@ -1,0 +1,1118 @@
+# NEXINVEN – MASTER DEVELOPMENT & FUNCTIONALITY UPGRADE PROMPT
+## Complete Business Management, Retail ERP, Professional Services & Connected Commerce Ecosystem
+
+You are acting as a Senior Software Architect, Full-Stack Developer, ERP Specialist, UI/UX Engineer, Database Architect, Security Engineer and QA Automation Engineer.
+
+I will provide you with my existing NEXINVEN project source code.
+
+Your responsibility is to thoroughly analyse the entire existing codebase, understand its architecture, identify incomplete functionalities, fix existing bugs, and upgrade the application into a fully functional, production-ready business management ecosystem.
+
+**IMPORTANT: This is an existing project, NOT a new project.**
+
+Do not rebuild the application from scratch.
+
+Do not unnecessarily replace existing components, database structures, APIs, business logic, UI layouts or working features.
+
+Preserve all existing working functionality and improve only where required.
+
+---
+
+# 1. BRANDING & APPLICATION IDENTITY
+
+Application Name: NEXINVEN
+
+Official Website: https://nexinven.com
+
+I will provide the original NEXINVEN logo separately.
+
+Requirements:
+
+- Use the original NEXINVEN logo on the login page.
+- Use the same logo on registration, navigation sidebar, dashboard and application branding wherever appropriate.
+- Maintain consistent branding throughout the application.
+- Follow the existing design language and UI components already present in the codebase.
+- Maintain professional typography, spacing, alignment, responsive layouts and consistent colors.
+- Do not generate a replacement logo.
+- Do not distort, recolor or unnecessarily modify the original logo.
+
+### Copyright & Trademark Protection
+
+Remove all references to Tally and other third-party accounting software from:
+
+- Login screens.
+- Dashboard.
+- Navigation menus.
+- Page headings.
+- Module names.
+- Reports.
+- Invoice templates.
+- Footer text.
+- Tooltips.
+- Documentation and application branding.
+
+Replace them with original, professional terminology.
+
+Examples:
+
+- Accounting & Finance
+- Business Ledger
+- Financial Management
+- Tax & Compliance
+- Business Reports
+- Inventory Management
+- Sales & Purchase Management
+
+Do not copy third-party branding, layouts, proprietary assets or protected terminology.
+
+NEXINVEN must have its own independent identity.
+
+---
+
+# 2. LOGIN PAGE – PROFESSIONAL REDESIGN
+
+Maintain the existing login page layout and overall UI structure.
+
+### Left Section
+
+- Display the original NEXINVEN logo.
+- Add a professional brand introduction.
+- Use a short description:
+
+"One Connected Platform for Business, Finance & Professional Management."
+
+### Right Section – Welcome Back
+
+Maintain the existing login form structure.
+
+Requirements:
+
+- Welcome Back heading.
+- Email / Mobile Number.
+- Password.
+- Remember Me.
+- Forgot Password.
+- Sign In.
+- Continue with Google.
+
+Add Google Authentication using the appropriate Google OAuth integration.
+
+Implement:
+
+- Google sign-in.
+- Secure authentication callbacks.
+- Account linking.
+- Existing user login.
+- New user registration through Google.
+- Session management.
+- Logout.
+- Password reset.
+
+Do not create a separate duplicate account when an existing verified account is linked.
+
+### Registration Button
+
+Replace:
+
+"Create Store"
+
+With:
+
+"Create Account"
+
+The registration process must support both business and professional users.
+
+---
+
+# 3. BUSINESS / PROFESSIONAL ACCOUNT REGISTRATION
+
+Create a structured account onboarding system.
+
+### Account Category
+
+Add a mandatory dropdown:
+
+Business / Professional
+
+Under this category, provide the following subcategories:
+
+1. Business Owner / Admin
+2. Manager
+3. Staff Member
+4. Sales Executive
+5. Delivery Staff
+6. Chartered Accountant (CA)
+7. Tax Practitioner
+8. Advocate
+9. Consultant / Company Secretary
+10. Compliance Executive
+11. Legal Executive
+
+Each user must be assigned a specific role.
+
+Do not provide identical dashboards or permissions to everyone.
+
+The selected role must determine:
+
+- Dashboard.
+- Navigation menu.
+- Available modules.
+- Data visibility.
+- Create / Edit / Delete permissions.
+- Reports.
+- Approvals.
+- Financial access.
+- Operational access.
+
+An employee must never automatically receive administrator-level access.
+
+### Business Information
+
+Collect relevant details:
+
+- Business / Professional Name.
+- Owner / Authorized Person Name.
+- Mobile Number.
+- Email Address.
+- Business Category.
+- Business Address.
+- State.
+- City.
+- PIN Code.
+- GSTIN (Optional).
+- PAN Number (Mandatory).
+- Aadhaar Number (Mandatory).
+
+GSTIN must remain optional because not every user is necessarily GST registered.
+
+### Important Document Verification
+
+PAN and Aadhaar must be mandatory during initial registration.
+
+Create a dedicated verification screen before allowing access to the dashboard.
+
+Verification flow:
+
+Step 1: Enter PAN Number.
+
+Step 2: Initiate PAN verification.
+
+Step 3: Enter Aadhaar Number.
+
+Step 4: Initiate Aadhaar verification through an authorized verification provider.
+
+Step 5: Show verification status.
+
+Step 6: Complete account activation.
+
+Possible statuses:
+
+- Pending Verification
+- Verification in Progress
+- Verified
+- Verification Failed
+- Reverification Required
+
+For the development/testing environment, implement mock verification services with clearly identified test values.
+
+IMPORTANT:
+
+- Never represent mock verification as actual government verification.
+- Do not invent a working government verification API.
+- Production verification must use authorized providers and legally permitted verification methods.
+- Implement explicit user consent.
+- Never store Aadhaar OTPs.
+- Avoid storing full Aadhaar numbers wherever possible.
+- Use masked Aadhaar display and secure storage practices.
+- Encrypt sensitive identity data.
+- Restrict access to identity information.
+- Maintain verification audit logs.
+
+Do not allow dashboard access until the mandatory onboarding verification flow has been completed successfully.
+
+Create an architecture that allows the mock verification service to be replaced with a real authorized verification provider without rebuilding the registration system.
+
+### Remove UPI ID From Registration
+
+Remove the UPI ID field completely from the initial registration form.
+
+UPI information must be configured separately inside business payment settings.
+
+---
+
+# 4. ROLE-BASED DASHBOARD & PERMISSIONS
+
+Build a proper Role-Based Access Control (RBAC) system.
+
+Each role must receive a relevant dashboard and workflow.
+
+### A. Business Owner / Admin
+
+Full business administration:
+
+- Business overview.
+- Financial dashboard.
+- Sales and purchases.
+- Inventory.
+- Supplier management.
+- Customer management.
+- Staff management.
+- Accounting.
+- GST and tax records.
+- Reports.
+- Payment management.
+- Business settings.
+- User permissions.
+- Audit logs.
+
+### B. Manager
+
+Operational management:
+
+- Sales overview.
+- Purchase overview.
+- Inventory monitoring.
+- Staff activities.
+- Customer management.
+- Supplier management.
+- Operational reports.
+- Approval workflows according to permissions.
+
+### C. Staff Member
+
+Restricted operational access:
+
+- Assigned tasks.
+- Customer records where authorized.
+- Basic sales entries.
+- Assigned inventory operations.
+- Daily activity records.
+
+### D. Sales Executive
+
+- Customer management.
+- Quotations.
+- Sales orders.
+- Invoices.
+- Follow-ups.
+- Sales performance.
+- Payment collection records.
+- Assigned customer accounts.
+
+### E. Delivery Staff
+
+- Assigned deliveries.
+- Delivery details.
+- Customer information required for delivery.
+- Delivery status.
+- Proof of delivery.
+- Delivery completion records.
+
+Do not provide financial or administrative access unless explicitly authorized.
+
+### F. Chartered Accountant (CA)
+
+- Client management.
+- Financial statements.
+- Ledger access.
+- Accounting reports.
+- GST records.
+- Tax-related documents.
+- Compliance tracking.
+- Client-wise financial records.
+
+### G. Tax Practitioner
+
+- Client records.
+- GST information.
+- Tax documentation.
+- Return preparation records.
+- Reconciliation.
+- Filing status tracking.
+- Compliance reminders.
+
+### H. Advocate
+
+- Client management.
+- Case management.
+- Legal documents.
+- Case-related tasks.
+- Hearing schedules.
+- Legal matter tracking.
+- Client communication records.
+
+### I. Consultant / Company Secretary
+
+- Client management.
+- Corporate compliance.
+- Company records.
+- Registration documents.
+- Compliance calendar.
+- Filing status.
+- Documentation management.
+
+### J. Compliance Executive
+
+- Assigned compliance tasks.
+- Document verification status.
+- Filing deadlines.
+- Compliance tracking.
+- Approval workflows.
+
+### K. Legal Executive
+
+- Legal documentation.
+- Assigned matters.
+- Client records.
+- Legal task tracking.
+- Document management.
+- Case-related coordination.
+
+IMPORTANT:
+
+Each role must have a separate permission configuration.
+
+Use a scalable permission system rather than hardcoding role conditions throughout the frontend.
+
+The Business Owner/Admin must be able to assign additional permissions to staff members.
+
+Implement server-side authorization for every protected API, not just frontend menu restrictions.
+
+---
+
+# 5. CONNECTED BUSINESS ECOSYSTEM
+
+This is one of the most important features of NEXINVEN.
+
+Create a connected ecosystem between:
+
+- Manufacturers.
+- Suppliers.
+- Distributors.
+- Retailers.
+- Kirana Stores.
+- Customers.
+- Professionals.
+
+Businesses should be able to connect with one another through verified business accounts.
+
+### Supplier → Retailer Workflow
+
+1. Supplier creates or receives a purchase/supply order.
+2. Supplier records products and quantities.
+3. Supplier generates an invoice.
+4. Invoice is associated with the supplier's business.
+5. Invoice can be shared with the retailer through WhatsApp.
+6. Retailer receives the invoice.
+7. Retailer can review and record the purchase in their account.
+8. Once the purchase is confirmed and posted, the retailer's inventory updates automatically.
+9. Both parties can see their respective transaction records.
+
+Do not automatically create a finalized purchase in the retailer's account merely because a supplier sends an invoice.
+
+Require the retailer's acceptance or authorized confirmation.
+
+### Retailer → Customer Workflow
+
+1. Retailer creates a customer sale.
+2. Retailer generates a professional invoice.
+3. Invoice can be shared with the customer through WhatsApp.
+4. Customer receives the invoice.
+5. Payment status is recorded.
+6. Retailer's inventory updates automatically after the sale is posted.
+
+### WhatsApp Integration
+
+Implement a scalable WhatsApp integration.
+
+Features:
+
+- Share invoices.
+- Share quotations.
+- Share purchase documents.
+- Send payment reminders.
+- Send order confirmations.
+- Send delivery updates.
+- Share PDF documents.
+
+Use WhatsApp Business Platform / Cloud API for automated messaging.
+
+Provide a click-to-WhatsApp sharing option as an alternative.
+
+Do not send messages without appropriate user consent.
+
+Maintain message delivery status where supported.
+
+Do not claim a message has been delivered merely because a sharing window was opened.
+
+---
+
+# 6. BUSINESS-WISE UPI & PAYMENT MANAGEMENT
+
+Every business must have its own independent payment configuration.
+
+Example:
+
+Supplier A → Own UPI ID.
+
+Retailer B → Own UPI ID.
+
+Retailer C → Own UPI ID.
+
+Customer → Pays the relevant seller.
+
+Implement:
+
+- Business-wise UPI configuration.
+- QR code generation where supported.
+- Payment links.
+- Payment reference numbers.
+- Payment received status.
+- Pending payment status.
+- Partial payments.
+- Payment reconciliation.
+- Transaction history.
+
+Important financial rules:
+
+- Never share one business's UPI details with another business.
+- Never automatically transfer funds between businesses.
+- Never show a supplier's UPI details as the retailer's payment destination.
+- Maintain a clear distinction between invoice generation, payment initiation and payment confirmation.
+- Do not mark payments as successful based only on a generated UPI link.
+- Use a payment gateway or verified payment confirmation mechanism for automated reconciliation.
+
+Every business must remain financially independent.
+
+NEXINVEN should operate as a business management and transaction-recording platform, not as an unauthorized payment intermediary.
+
+---
+
+# 7. PURCHASE, SALES & INVENTORY AUTOMATION
+
+Implement complete transaction-based inventory management.
+
+This functionality must work throughout the application.
+
+### Purchase Management
+
+When a purchase is created:
+
+1. Select supplier.
+2. Add products.
+3. Enter quantities.
+4. Enter purchase prices.
+5. Apply applicable discounts and taxes.
+6. Generate purchase order / purchase invoice.
+7. Save as draft or confirm purchase.
+8. Update inventory only when the purchase is finalized or received, according to the configured workflow.
+9. Update purchase records.
+10. Update supplier ledger.
+11. Update accounts payable.
+12. Record payment status.
+
+### Inventory Automation
+
+Every finalized stock transaction must update inventory automatically.
+
+Examples:
+
+Purchase received → Stock increases.
+
+Sale completed → Stock decreases.
+
+Purchase return → Stock decreases.
+
+Sales return → Stock increases after receipt and inspection.
+
+Stock adjustment → Stock changes with an audit record.
+
+Damaged stock → Separate damaged-stock record.
+
+Never update inventory twice for the same transaction.
+
+Use transaction-safe database operations and unique transaction references.
+
+Maintain a stock movement ledger.
+
+### Inventory Features
+
+- Product management.
+- Categories.
+- Units.
+- SKU.
+- Barcode.
+- Opening stock.
+- Purchase stock.
+- Sales stock.
+- Returns.
+- Stock adjustments.
+- Damaged stock.
+- Low-stock alerts.
+- Warehouse management.
+- Stock valuation.
+- Stock movement history.
+- Product-wise reports.
+
+Inventory must be business-specific.
+
+A supplier's stock must never automatically appear as retailer-owned stock.
+
+Only confirmed purchases, receipts or authorized stock transfers should affect inventory ownership.
+
+---
+
+# 8. KIRANA STORE POS – COMPLETE FUNCTIONALITY
+
+Upgrade the existing Kirana POS without changing its established UI unnecessarily.
+
+Make every existing POS function operational.
+
+### POS Features
+
+- Product search.
+- Barcode scanning.
+- Product selection.
+- Quantity management.
+- Unit selection.
+- Price calculation.
+- Discounts.
+- Tax calculation.
+- Multiple payment methods.
+- Cash payments.
+- UPI payments.
+- Partial payments.
+- Credit sales.
+- Customer selection.
+- Walk-in customer.
+- Hold sale.
+- Resume sale.
+- Cancel sale.
+- Print invoice.
+- Download PDF.
+- WhatsApp invoice sharing.
+
+### Document Types
+
+Implement the following documents properly:
+
+1. Proforma Invoice.
+2. Quotation.
+3. Sales Order.
+4. Tax Invoice.
+5. Bill of Supply, where legally applicable.
+6. Payment Receipt.
+7. Credit Note.
+8. Debit Note.
+9. Delivery Challan.
+10. Purchase Order.
+11. Purchase Invoice.
+12. Purchase Return.
+
+Each document must have its own appropriate numbering, status and lifecycle.
+
+### Proforma Invoice
+
+- Generate a professional proforma invoice.
+- Clearly mark it as PROFORMA INVOICE.
+- Include business details.
+- Include customer details.
+- Include product descriptions.
+- Include quantity and price.
+- Include applicable estimated taxes.
+- Include total amount.
+- Allow PDF download.
+- Allow WhatsApp sharing.
+
+A proforma invoice must not be treated as a final tax invoice or automatically posted as a completed sale.
+
+### Tax Invoice
+
+Generate professional tax invoices containing legally applicable information, including:
+
+- Seller details.
+- GSTIN, where applicable.
+- Customer details.
+- Invoice number.
+- Invoice date.
+- HSN/SAC where applicable.
+- Product description.
+- Quantity.
+- Taxable value.
+- Applicable GST breakup.
+- CGST / SGST / IGST, as applicable.
+- Total amount.
+- Payment status.
+- Relevant declarations.
+
+Follow applicable Indian GST rules.
+
+Do not generate fake GSTINs or claim that an invoice is GST-compliant merely because a GST field exists.
+
+### Invoice Design
+
+Use a premium, clean, professional invoice layout.
+
+Maintain consistent branding.
+
+Support:
+
+- A4 PDF.
+- Thermal POS printing.
+- Download.
+- Print.
+- WhatsApp sharing.
+
+Every document must have a unique identifier and traceable transaction reference.
+
+---
+
+# 9. ACCOUNTING & FINANCIAL MANAGEMENT
+
+Implement an independent NEXINVEN accounting system.
+
+Do not use third-party software branding.
+
+Required modules:
+
+- Sales Management.
+- Purchase Management.
+- Cash Book.
+- Bank Book.
+- Business Ledger.
+- Customer Ledger.
+- Supplier Ledger.
+- Accounts Receivable.
+- Accounts Payable.
+- Income Tracking.
+- Expense Tracking.
+- General Ledger.
+- Journal Entries.
+- Credit Notes.
+- Debit Notes.
+- Payment Tracking.
+- Profit & Loss.
+- Balance Sheet.
+- Cash Flow.
+- Financial Dashboard.
+
+Where double-entry accounting is implemented, every posted financial transaction must create balanced debit and credit entries.
+
+Draft and cancelled documents must not create duplicate accounting entries.
+
+Use auditable accounting records.
+
+Do not silently modify finalized accounting transactions. Use reversal or adjustment entries with proper audit trails.
+
+---
+
+# 10. GST & TAX COMPLIANCE
+
+Implement structured tax management.
+
+Features:
+
+- GST registration information.
+- GST and non-GST billing.
+- Sales tax records.
+- Purchase tax records.
+- Input Tax Credit tracking.
+- Output tax tracking.
+- GSTR-1 preparation records.
+- GSTR-2B reconciliation records.
+- GSTR-3B preparation records.
+- Basic GST reconciliation.
+- TDS/TCS records where applicable.
+- Credit/Debit Notes.
+- Filing status.
+- Compliance calendar.
+- Tax reports.
+
+Important:
+
+Clearly distinguish preparation, reconciliation and actual government filing.
+
+Do not claim that returns have been filed unless an authorized filing integration confirms it.
+
+Keep GST functionality modular so that official integrations can be added later.
+
+---
+
+# 11. PROFESSIONAL SERVICES MODULES
+
+Build role-specific professional modules.
+
+### CA / Tax Practitioner
+
+- Client onboarding.
+- Client-wise records.
+- Document collection.
+- Tax preparation.
+- GST records.
+- Financial reports.
+- Reconciliation.
+- Compliance calendar.
+- Filing status.
+- Client communication.
+
+### Advocate / Legal Executive
+
+- Client management.
+- Case records.
+- Case status.
+- Hearing calendar.
+- Document management.
+- Task assignment.
+- Legal matter tracking.
+- Case-related communication.
+
+### Company Secretary / Consultant
+
+- Client management.
+- Company profiles.
+- Registration records.
+- Compliance tracking.
+- Filing deadlines.
+- Document management.
+- Task tracking.
+- Corporate compliance reports.
+
+All client information must remain private and accessible only to authorized users.
+
+Professional roles must not receive access to unrelated businesses' private financial or legal records.
+
+---
+
+# 12. DATABASE & BACKEND INTEGRITY
+
+Before implementing changes, analyse the complete existing database schema.
+
+Preserve the current database technology and architecture.
+
+Requirements:
+
+- Proper database relationships.
+- Business-wise data isolation.
+- User-role relationships.
+- Multi-business support where the existing architecture permits it.
+- Unique invoice numbering.
+- Transaction-safe inventory updates.
+- Accounting consistency.
+- Proper indexing.
+- Validation.
+- Error handling.
+- Audit logs.
+- Soft deletion where appropriate.
+- Data integrity.
+- Secure API authorization.
+
+Do not create duplicate collections, models or APIs unnecessarily.
+
+Do not break existing database migrations or seeded data.
+
+If a schema change is necessary, create safe migrations.
+
+Every transaction must be associated with the correct business.
+
+Enforce tenant isolation on the backend.
+
+Never rely exclusively on frontend filters for data security.
+
+---
+
+# 13. SECURITY & LEGAL SAFEGUARDS
+
+Implement security from the beginning.
+
+- Secure authentication.
+- Password hashing.
+- Google OAuth validation.
+- Role-based permissions.
+- Business-level data isolation.
+- Sensitive document protection.
+- PAN/Aadhaar masking.
+- Encryption.
+- Audit logs.
+- Secure file uploads.
+- API validation.
+- Rate limiting.
+- Session management.
+- Secure token handling.
+- Consent records.
+- Data access logs.
+
+Legal and financial safeguards:
+
+- Clear distinction between draft and finalized documents.
+- Invoice cancellation and credit-note workflows.
+- No unauthorized editing of finalized records.
+- Clear payment ownership.
+- Independent UPI configuration.
+- No automatic financial settlement between businesses.
+- Proper consent for WhatsApp communication.
+- Document retention policies.
+- Privacy policy and terms of service integration points.
+
+Do not present NEXINVEN as a government-authorized platform unless actual authorization exists.
+
+Do not provide legal, tax filing or payment guarantees that the system cannot technically substantiate.
+
+---
+
+# 14. DASHBOARD & USER EXPERIENCE
+
+Maintain the existing UI style and design system.
+
+Do not redesign the entire application unnecessarily.
+
+Improve:
+
+- Spacing.
+- Alignment.
+- Typography.
+- Responsiveness.
+- Navigation.
+- Dashboard cards.
+- Data tables.
+- Forms.
+- Empty states.
+- Loading states.
+- Error messages.
+- Confirmation dialogs.
+- Search and filters.
+
+Every role should see relevant dashboard widgets.
+
+### Business Owner Dashboard
+
+- Total Sales.
+- Total Purchases.
+- Revenue.
+- Expenses.
+- Outstanding Payments.
+- Inventory Value.
+- Low Stock.
+- Recent Transactions.
+- Profit & Loss Overview.
+
+### Manager Dashboard
+
+- Daily Operations.
+- Sales Performance.
+- Purchase Activity.
+- Stock Alerts.
+- Pending Approvals.
+- Staff Activity.
+
+### Sales Dashboard
+
+- Assigned Customers.
+- Quotations.
+- Orders.
+- Sales.
+- Pending Payments.
+
+### Delivery Dashboard
+
+- Assigned Deliveries.
+- Pending Deliveries.
+- Completed Deliveries.
+- Delivery Status.
+
+### Professional Dashboard
+
+- Active Clients.
+- Pending Tasks.
+- Compliance Deadlines.
+- Document Requests.
+- Upcoming Activities.
+
+Only display information the logged-in user is authorized to access.
+
+---
+
+# 15. FUNCTIONAL TESTING & BUG FIXING
+
+Do not assume that an existing button is functional just because it appears on the screen.
+
+Test every important workflow.
+
+### Authentication
+
+- Login.
+- Logout.
+- Google sign-in.
+- Forgot password.
+- Registration.
+- PAN verification mock.
+- Aadhaar verification mock.
+- Account activation.
+
+### Business Management
+
+- Create business.
+- Edit business.
+- Assign users.
+- Change permissions.
+- Business-wise data isolation.
+
+### Purchase & Inventory
+
+- Create purchase.
+- Confirm purchase.
+- Receive stock.
+- Update inventory.
+- Verify supplier ledger.
+- Verify accounts payable.
+- Test purchase return.
+
+### Sales & POS
+
+- Create sale.
+- Generate proforma invoice.
+- Generate tax invoice.
+- Print.
+- Download PDF.
+- Share on WhatsApp.
+- Update stock.
+- Verify customer ledger.
+- Process sales return.
+
+### Financial Management
+
+- Payment recording.
+- Partial payment.
+- Outstanding balance.
+- Ledger entries.
+- Profit & Loss.
+- Accounting reconciliation.
+
+### Connected Business
+
+- Supplier creates invoice.
+- Retailer receives invoice.
+- Retailer accepts invoice.
+- Purchase gets recorded.
+- Inventory gets updated.
+- Retailer generates customer invoice.
+- Customer receives invoice.
+
+Test for duplicate transactions, incorrect stock calculations, incorrect tax calculations and unauthorized data access.
+
+Fix all errors discovered.
+
+Do not use fake success messages or placeholder buttons in production functionality.
+
+---
+
+# 16. DEVELOPMENT EXECUTION RULES
+
+Follow this order.
+
+**STEP 1 – CODEBASE AUDIT**
+
+Inspect the entire project.
+
+Identify:
+
+- Frontend architecture.
+- Backend architecture.
+- Existing technology stack.
+- Database.
+- Authentication.
+- Existing APIs.
+- Existing components.
+- Existing modules.
+- Incomplete functionality.
+- Broken functionality.
+- Existing dependencies.
+
+**STEP 2 – PRESERVATION**
+
+Identify working code and preserve it.
+
+Do not replace existing implementations unnecessarily.
+
+Do not change the existing tech stack.
+
+Do not remove existing useful features.
+
+**STEP 3 – ARCHITECTURE & IMPLEMENTATION**
+
+Create the required RBAC, verification, connected business workflows, inventory automation, POS improvements and financial integrations using the existing architecture.
+
+**STEP 4 – FUNCTIONALITY FIXES**
+
+Fix all broken buttons, forms, APIs, navigation, database operations and existing workflows.
+
+**STEP 5 – UI IMPROVEMENTS**
+
+Maintain the current design language while improving usability and consistency.
+
+**STEP 6 – TESTING**
+
+Run the application.
+
+Check frontend and backend.
+
+Verify database operations.
+
+Test end-to-end workflows.
+
+Resolve console errors, API errors and runtime errors.
+
+**STEP 7 – FINAL VALIDATION**
+
+Provide a functional, integrated application rather than a collection of disconnected UI screens.
+
+---
+
+# 17. FINAL ACCEPTANCE CRITERIA
+
+The final application must satisfy the following:
+
+1. Original NEXINVEN logo integrated.
+2. Third-party software branding removed.
+3. Professional login page.
+4. Google authentication working.
+5. Complete business/professional registration.
+6. Mandatory PAN and Aadhaar verification workflow.
+7. GSTIN optional.
+8. UPI removed from registration.
+9. Role-based dashboards.
+10. Role-based backend permissions.
+11. Independent business accounts.
+12. Supplier-retailer connectivity.
+13. WhatsApp invoice sharing.
+14. Independent UPI configuration.
+15. Automatic inventory updates.
+16. Complete Kirana POS.
+17. Proforma invoice generation.
+18. Tax invoice generation.
+19. Purchase and sales automation.
+20. Accounting and financial reports.
+21. GST and tax management.
+22. CA, advocate and consultant workflows.
+23. Proper database integrity.
+24. Business-wise data isolation.
+25. Professional PDF documents.
+26. Existing working functionalities preserved.
+27. All important workflows tested.
+28. No broken buttons or dummy production functionality.
+
+## FINAL INSTRUCTION
+
+Work directly on the existing NEXINVEN source code that I provide.
+
+Do not just give me recommendations, architecture diagrams, sample screens or implementation suggestions.
+
+Actually inspect, modify, integrate, debug and complete the application.
+
+If an external API, government verification provider, Google credential, WhatsApp API or payment gateway requires credentials, build the proper integration structure and clearly identify the required configuration. Use safe mock adapters for local testing rather than pretending an external service is connected.
+
+Do not invent API responses or fake successful verification.
+
+Prioritize data integrity, security, business logic and usability over unnecessary visual changes.
+
+The final result should be a professional, scalable and reliable NEXINVEN ecosystem that can support real businesses and professionals.
+
+**Preserve what works. Fix what doesn't. Build what is missing. Test everything.**

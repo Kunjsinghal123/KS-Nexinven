@@ -1,0 +1,6 @@
+{
+  "name": "NEXINVEN",
+  "description": "One Connected Platform for Business, Finance & Professional Management — Accounting, Tax & Compliance, Inventory Warehouse & Kirana Lite POS",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

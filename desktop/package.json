@@ -1,0 +1,14 @@
+{
+  "name": "nexinven-desktop",
+  "version": "1.0.0",
+  "description": "NEXINVEN Windows Desktop ERP & Kirana Lite POS",
+  "main": "main/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --config electron-builder.yml --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  }
+}

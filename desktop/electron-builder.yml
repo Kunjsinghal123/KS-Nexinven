@@ -1,0 +1,19 @@
+appId: com.nexinven.erp
+productName: NEXINVEN
+directories:
+  output: build/release
+files:
+  - main/**/*
+  - preload/**/*
+  - assets/**/*
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: NEXINVEN-Setup-${version}.exe
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true

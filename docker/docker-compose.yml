@@ -1,0 +1,35 @@
+version: '3.9'
+
+services:
+  mongo:
+    image: mongo:7.0
+    container_name: nexinven-mongo
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "27017:27017"
+    volumes:
+      - nexinven_mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "try { rs.status().ok } catch (e) { rs.initiate({_id:'rs0', members:[{_id:0, host:'mongo:27017'}]}).ok }"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  nexinven-server:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: nexinven-app
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      MONGODB_URI: mongodb://mongo:27017/nexinven?replicaSet=rs0
+      JWT_SECRET: ${JWT_SECRET:-change-this-to-a-32-char-production-secret}
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+volumes:
+  nexinven_mongo_data:
